@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Rearrange an energetic song into a soft, mellow karaoke backing track." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Song Rearranger</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Song Rearranger</h1>
+        <p>Rearrange an energetic song into a soft backing track you can sing over. Your song never leaves this device.</p>
+      </header>
+
+      <section aria-labelledby="song-title">
+        <h2 id="song-title">1. Song</h2>
+        <label class="drop" id="drop">
+          <input type="file" id="file" accept="audio/*" />
+          <strong>Choose a song</strong>
+          <span>or drop an MP3, WAV or M4A here</span>
+        </label>
+        <audio id="original" controls hidden aria-label="Original song"></audio>
+        <p class="status" id="analysis-status" role="status"></p>
+      </section>
+
+      <section aria-labelledby="chords-title">
+        <h2 id="chords-title">2. Chords</h2>
+        <p class="hint" id="chart-hint">
+          Fix any wrong chord, or paste your own. Use <code>|</code> between bars; without it, every chord lasts one bar.
+        </p>
+        <textarea id="chart" rows="8" spellcheck="false" autocapitalize="off" aria-labelledby="chords-title" aria-describedby="chart-hint chart-status" placeholder="| C | G | Am F | C |"></textarea>
+        <p class="status" id="chart-status" role="status"></p>
+      </section>
+
+      <section aria-labelledby="arrangement-title">
+        <h2 id="arrangement-title">3. Arrangement</h2>
+        <div class="controls">
+          <label>Style <select id="style"></select></label>
+          <label>
+            <span>Tempo <output id="bpm-value" for="bpm"></output></span>
+            <input type="range" id="bpm" min="50" max="120" value="72" />
+          </label>
+          <label>
+            <span>Key <output id="transpose-value" for="transpose"></output></span>
+            <input type="range" id="transpose" min="-6" max="6" value="0" />
+          </label>
+        </div>
+        <fieldset>
+          <legend>Layers</legend>
+          <label><input type="checkbox" id="bass" checked /> Bass</label>
+          <label><input type="checkbox" id="pad" checked /> Pad</label>
+          <label><input type="checkbox" id="drums" checked /> Soft drums</label>
+          <label><input type="checkbox" id="count-in" checked /> Count-in</label>
+        </fieldset>
+      </section>
+
+      <section aria-labelledby="result-title">
+        <h2 id="result-title">4. Backing track</h2>
+        <button type="button" id="render">Create backing track</button>
+        <p class="status" id="render-status" role="status"></p>
+        <div id="result" hidden>
+          <audio id="player" controls aria-label="Backing track"></audio>
+          <a id="download">Download WAV</a>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
