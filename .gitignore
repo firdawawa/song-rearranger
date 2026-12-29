@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+.env
+.env.*
+
+# Never commit songs: they are usually copyrighted.
+*.mp3
+*.wav
+*.m4a
+*.flac
+*.ogg
